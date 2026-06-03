@@ -1,0 +1,24 @@
+{
+  "name": "@wellau/installer",
+  "version": "0.1.0",
+  "description": "Installer wrapper for Codex, Claude Code, CC Switch, and Wellau setup.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "wellau": "bin/wellau.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "scripts/install.sh",
+    "scripts/install.ps1"
+  ],
+  "scripts": {
+    "pack:local": "npm pack",
+    "check": "node --check bin/wellau.js",
+    "test:docker": "docker build -f test/docker/Dockerfile -t wellau-installer-test . && docker run --rm wellau-installer-test"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
